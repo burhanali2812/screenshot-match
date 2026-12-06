@@ -34,3 +34,5 @@ use the editor.
 - Use independent TanStack content routes and an unnested request-detail route; every page shares AppShell while detail pages must not render inside the request list.
 - Keep workflow limits, reservation timing, safety classification and charge calculations in the browser-safe ProntoGo domain module and cover them with focused tests.
 - Define visual styling in the global semantic design system and serve generated photographs through Lovable asset pointers; this keeps customer screens consistent and media out of the source repository.
+- Shop Discovery data, filters, quick-access and recommendation ranking live in src/lib/shops.ts with tests; it stays separate from service requests and provider offers, as the product brief requires.
+- Weather signals for shop recommendations are demonstration data until a weather integration is connected; never present them as live.

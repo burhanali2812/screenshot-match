@@ -16,6 +16,7 @@ import {
   Zap,
   LocateFixed,
   ShieldCheck,
+  Store,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePronto } from "./store";
@@ -146,6 +147,7 @@ export function Status({ status }: { status: RequestStatus }) {
 const nav = [
   { to: "/" as const, label: "Home", icon: Home },
   { to: "/services" as const, label: "Explore Services", icon: LayoutGrid },
+  { to: "/shops" as const, label: "Find Shops", icon: Store },
   { to: "/assistant" as const, label: "AI Assistant", icon: Sparkles },
   { to: "/requests" as const, label: "My Requests", icon: ClipboardList },
   { to: "/profile" as const, label: "Profile", icon: UserRound },
@@ -169,7 +171,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               key={n.to}
               to={n.to}
-              className={`nav-item ${pathname === n.to || (n.to === "/requests" && pathname.startsWith("/requests/")) ? "active" : ""}`}
+              className={`nav-item ${pathname === n.to || (n.to !== "/" && pathname.startsWith(`${n.to}/`)) ? "active" : ""}`}
             >
               <n.icon />
               {n.label}
@@ -252,13 +254,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link
             to={n.to}
             key={n.to}
-            className={`${pathname === n.to ? "active" : ""} ${n.to === "/assistant" ? "mobile-ai" : ""}`}
+            className={`${pathname === n.to || (n.to !== "/" && pathname.startsWith(`${n.to}/`)) ? "active" : ""} ${n.to === "/assistant" ? "mobile-ai" : ""}`}
           >
             <n.icon />
             <span>
               {n.to === "/services"
                 ? "Explore"
-                : n.to === "/assistant"
+                : n.to === "/shops"
+                  ? "Shops"
+                  : n.to === "/assistant"
                   ? "Assistant"
                   : n.to === "/requests"
                     ? "Requests"

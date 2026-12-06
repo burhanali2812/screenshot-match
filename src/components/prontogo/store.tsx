@@ -5,6 +5,7 @@ import {
   type RequestStatus,
   statusLabels,
 } from "@/lib/prontogo";
+import type { ShopEvent, Weather } from "@/lib/shops";
 type Customer = { name: string; phone: string; email: string };
 type Store = {
   customer: Customer;
@@ -20,6 +21,14 @@ type Store = {
   setSignedIn: (b: boolean) => void;
   language: string;
   setLanguage: (s: string) => void;
+  favouriteShops: string[];
+  toggleFavourite: (id: string) => void;
+  shopEvents: ShopEvent[];
+  trackShop: (e: Omit<ShopEvent, "at">) => void;
+  shopArea: string;
+  setShopArea: (s: string) => void;
+  weather: Weather;
+  setWeather: (w: Weather) => void;
 };
 const Context = createContext<Store | null>(null);
 const initial: ServiceRequest = {
@@ -58,6 +67,25 @@ export function ProntoProvider({ children }: { children: ReactNode }) {
   ]);
   const [signedIn, setSignedIn] = useState(true);
   const [language, setLanguage] = useState("English");
+  const [favouriteShops, setFavouriteShops] = useState<string[]>(["chill-zone-ac"]);
+  // Sample prior activity so Quick Access has content in the prototype session.
+  const [shopEvents, setShopEvents] = useState<ShopEvent[]>([
+    { type: "view", shopId: "f10-bike-clinic", at: 1 },
+    { type: "call", shopId: "f10-bike-clinic", at: 2 },
+    { type: "view", shopId: "chill-zone-ac", at: 3 },
+    { type: "favourite", shopId: "chill-zone-ac", at: 4 },
+    { type: "view", shopId: "sparkle-cleaners", at: 5 },
+  ]);
+  const [shopArea, setShopArea] = useState("F-10, Islamabad");
+  const [weather, setWeather] = useState<Weather>("hot");
+  function trackShop(e: Omit<ShopEvent, "at">) {
+    setShopEvents((prev) => [...prev, { ...e, at: Date.now() }]);
+  }
+  function toggleFavourite(id: string) {
+    const has = favouriteShops.includes(id);
+    setFavouriteShops((prev) => (has ? prev.filter((x) => x !== id) : [...prev, id]));
+    trackShop({ type: has ? "unfavourite" : "favourite", shopId: id });
+  }
   function createRequest(d: Partial<ServiceRequest>) {
     const id = `PG-${2049 + requests.length - 1}`;
     const r: ServiceRequest = {
@@ -115,6 +143,14 @@ export function ProntoProvider({ children }: { children: ReactNode }) {
         setSignedIn,
         language,
         setLanguage,
+        favouriteShops,
+        toggleFavourite,
+        shopEvents,
+        trackShop,
+        shopArea,
+        setShopArea,
+        weather,
+        setWeather,
       }}
     >
       {children}

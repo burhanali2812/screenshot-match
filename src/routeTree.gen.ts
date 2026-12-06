@@ -15,8 +15,10 @@ import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RequestsRouteImport } from './routes/requests'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShopsRouteImport } from './routes/shops'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as RequestsRequestIdRouteImport } from './routes/requests_.$requestId'
+import { Route as ShopsShopIdRouteImport } from './routes/shops_.$shopId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -48,6 +50,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopsRoute = ShopsRouteImport.update({
+  id: '/shops',
+  path: '/shops',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WelcomeRoute = WelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
@@ -58,6 +65,11 @@ const RequestsRequestIdRoute = RequestsRequestIdRouteImport.update({
   path: '/requests/$requestId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopsShopIdRoute = ShopsShopIdRouteImport.update({
+  id: '/shops_/$shopId',
+  path: '/shops/$shopId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -66,8 +78,10 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/requests': typeof RequestsRoute
   '/services': typeof ServicesRoute
+  '/shops': typeof ShopsRoute
   '/welcome': typeof WelcomeRoute
   '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/shops/$shopId': typeof ShopsShopIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,8 +90,10 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/requests': typeof RequestsRoute
   '/services': typeof ServicesRoute
+  '/shops': typeof ShopsRoute
   '/welcome': typeof WelcomeRoute
   '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/shops/$shopId': typeof ShopsShopIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,8 +103,10 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/requests': typeof RequestsRoute
   '/services': typeof ServicesRoute
+  '/shops': typeof ShopsRoute
   '/welcome': typeof WelcomeRoute
   '/requests_/$requestId': typeof RequestsRequestIdRoute
+  '/shops_/$shopId': typeof ShopsShopIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,8 +117,10 @@ export interface FileRouteTypes {
     | '/profile'
     | '/requests'
     | '/services'
+    | '/shops'
     | '/welcome'
     | '/requests/$requestId'
+    | '/shops/$shopId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -109,8 +129,10 @@ export interface FileRouteTypes {
     | '/profile'
     | '/requests'
     | '/services'
+    | '/shops'
     | '/welcome'
     | '/requests/$requestId'
+    | '/shops/$shopId'
   id:
     | '__root__'
     | '/'
@@ -119,8 +141,10 @@ export interface FileRouteTypes {
     | '/profile'
     | '/requests'
     | '/services'
+    | '/shops'
     | '/welcome'
     | '/requests_/$requestId'
+    | '/shops_/$shopId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -130,8 +154,10 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RequestsRoute: typeof RequestsRoute
   ServicesRoute: typeof ServicesRoute
+  ShopsRoute: typeof ShopsRoute
   WelcomeRoute: typeof WelcomeRoute
   RequestsRequestIdRoute: typeof RequestsRequestIdRoute
+  ShopsShopIdRoute: typeof ShopsShopIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -178,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shops': {
+      id: '/shops'
+      path: '/shops'
+      fullPath: '/shops'
+      preLoaderRoute: typeof ShopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/welcome': {
       id: '/welcome'
       path: '/welcome'
@@ -192,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestsRequestIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shops_/$shopId': {
+      id: '/shops_/$shopId'
+      path: '/shops/$shopId'
+      fullPath: '/shops/$shopId'
+      preLoaderRoute: typeof ShopsShopIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -202,8 +242,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RequestsRoute: RequestsRoute,
   ServicesRoute: ServicesRoute,
+  ShopsRoute: ShopsRoute,
   WelcomeRoute: WelcomeRoute,
   RequestsRequestIdRoute: RequestsRequestIdRoute,
+  ShopsShopIdRoute: ShopsShopIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
