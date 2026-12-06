@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Customer prototype architecture
+- Keep customer session and request history in the shared ProntoProvider; the explicitly simulated prototype must preserve details across client navigation without implying server persistence.
+- Use independent TanStack content routes and an unnested request-detail route; every page shares AppShell while detail pages must not render inside the request list.
+- Keep workflow limits, reservation timing, safety classification and charge calculations in the browser-safe ProntoGo domain module and cover them with focused tests.
+- Define visual styling in the global semantic design system and serve generated photographs through Lovable asset pointers; this keeps customer screens consistent and media out of the source repository.
